@@ -79,7 +79,7 @@ Add your screenshots here:
 - Add Grad-CAM to check that the model focuses on the lungs
 
 ## 9. How to run
-1. Open `pneumonia_classification.ipynb` in Google Colab with a GPU (Runtime, Change runtime type, T4 GPU).
+1. Open `cnn-chest-xray-classifier.ipynb` in Google Colab with a GPU (Runtime, Change runtime type, T4 GPU).
 2. Provide the dataset (upload the zip or mount your own storage) and set the `base` path to the folder containing `train`, `val` and `test`.
 3. Run all cells from top to bottom.
 
