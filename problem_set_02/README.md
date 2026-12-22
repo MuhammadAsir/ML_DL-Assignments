@@ -1,67 +1,85 @@
-# Bank Marketing Prediction Using Logistic Regression
+# Problem Set 02: Bank Marketing Prediction Using Logistic Regression
 
-## Project Overview
+## 1. Introduction
 
-This project focuses on predicting whether a bank customer will subscribe to a term deposit or not using Logistic Regression.
+The objective of this project is to develop a Machine Learning model that predicts whether a bank customer will subscribe to a term deposit or not based on their demographics, account details, and banking behaviour.
 
-The model uses customer demographics, account details, and previous marketing campaign information from the Bank Marketing Dataset.
+For this task, I used the Bank Marketing Dataset and implemented Logistic Regression as a binary classification algorithm.
 
-## Problem Statement
+## 2. Dataset Description
 
-A banking institution wants to identify potential customers who are likely to subscribe to a term deposit. The objective is to build a Machine Learning model using Logistic Regression to predict whether a customer will subscribe (`yes`) or not (`no`).
-
-## Dataset Information
-
-- **Dataset Name:** Bank Marketing Dataset
+- **Dataset:** Bank Marketing Dataset
 - **Total Records:** 45,211
 - **Total Attributes:** 17
 - **Target Variable:** `y`
 - **Target Classes:** `yes` and `no`
 
-The dataset contains information about customer demographics, banking details, and marketing campaigns.
+The dataset contains customer information such as age, job, marital status, education, balance, housing loan, personal loan, contact details, and previous campaign information.
 
-## Technologies and Libraries
+## 3. Approach
 
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
+I followed a step-by-step Machine Learning approach to solve this classification problem.
 
-## Project Workflow
+The main steps were:
 
-1. Importing required libraries
-2. Uploading and extracting the dataset
-3. Loading and exploring the dataset
-4. Checking missing values and duplicate records
-5. Exploratory Data Analysis (EDA)
-6. Separating features (X) and target (y)
-7. Converting target labels into numerical values
-8. Splitting the dataset into training and testing sets (80:20)
-9. Applying One-Hot Encoding to categorical features
-10. Applying StandardScaler to numerical features
-11. Training Logistic Regression models
-12. Comparing models with and without class weighting
-13. Evaluating model performance
+1. Load and explore the dataset.
+2. Check missing values and duplicate records.
+3. Perform Exploratory Data Analysis (EDA).
+4. Separate input features and target variable.
+5. Convert target labels into numerical values.
+6. Split the dataset into training and testing sets.
+7. Encode categorical features.
+8. Scale numerical features.
+9. Train Logistic Regression models.
+10. Compare model performance and select the final model.
 
-## Model Training and Comparison
+## 4. Methodology
 
-Two Logistic Regression models were trained to compare their performance.
+### Data Exploration
 
-| Evaluation Metric | Without Class Weight | With Class Weight |
+The dataset was explored to understand its structure, data types, and target distribution.
+
+- No missing values were found.
+- No duplicate records were found.
+- The dataset contained 7 numerical columns and 10 categorical columns, including the target variable.
+
+### Data Preprocessing
+
+- **Feature Separation:** Separated independent features (X) and dependent target (y).
+- **Target Encoding:** Converted `no` into 0 and `yes` into 1.
+- **Train-Test Split:** Divided the dataset into 80% training data and 20% testing data using stratified sampling.
+- **One-Hot Encoding:** Converted categorical features into numerical representations.
+- **StandardScaler:** Standardized numerical features.
+
+### Model Training
+
+I trained two Logistic Regression models:
+
+1. Logistic Regression without class weighting.
+2. Logistic Regression with `class_weight='balanced'`.
+
+Class weighting was introduced to address the imbalance in the target variable, where the number of customers who did not subscribe was significantly higher than those who subscribed.
+
+## 5. Model Evaluation and Findings
+
+Both models were evaluated using accuracy, precision, recall, F1-score, confusion matrix, and ROC-AUC.
+
+### Model Comparison
+
+| Metric (Yes Class) | Without Class Weight | With Class Weight |
 |---|---:|---:|
 | Accuracy | 90% | 85% |
-| Precision (Yes) | 64% | 42% |
-| Recall (Yes) | 35% | 81% |
-| F1-score (Yes) | 45% | 55% |
+| Precision | 64% | 42% |
+| Recall | 35% | 81% |
+| F1-score | 45% | 55% |
 
-## Final Model Performance
+### Final Model: Balanced Logistic Regression
 
-The Logistic Regression model with `class_weight='balanced'` was selected as the final model.
+The model with `class_weight='balanced'` was selected as the final model.
 
-| Metric | Score |
+Its evaluation results were:
+
+| Evaluation Metric | Score |
 |---|---:|
 | Accuracy | 85% |
 | Precision (Yes) | 42% |
@@ -76,27 +94,37 @@ The Logistic Regression model with `class_weight='balanced'` was selected as the
 | No | 6786 | 1199 |
 | Yes | 196 | 862 |
 
-## Conclusion
+### Findings
 
-In this project, Logistic Regression was used to predict whether a bank customer would subscribe to a term deposit or not.
+The model without class weighting achieved higher accuracy but had lower recall for the positive class.
 
-The dataset was explored and preprocessed using One-Hot Encoding and StandardScaler. Two Logistic Regression models were trained to compare their performance.
+After applying class weighting, the recall for customers who subscribed increased from 35% to 81%.
 
-The model with class weighting achieved 85% accuracy and 81% recall for the positive class. It also achieved a ROC-AUC score of 0.908.
+This means the balanced model was able to identify more potential subscribers, although it also produced more false positive predictions.
 
-Although the balanced model had lower accuracy, it identified more potential subscribers than the model without class weighting. Therefore, the balanced Logistic Regression model was selected as the final model.
+The ROC-AUC score of 0.908 indicates that the model has good ability to distinguish between the two classes.
 
-## How to Run the Project
+## 6. Conclusion
 
-1. Clone or download this repository.
-2. Open Google Colab.
-3. Upload `Bank_Marketing_Logistic_Regression.ipynb`.
-4. Upload the Bank Marketing dataset ZIP file when requested.
-5. Run the notebook cells sequentially.
+In this project, I used Logistic Regression to predict whether a bank customer would subscribe to a term deposit or not.
 
-## Project Information
+After exploring and preprocessing the dataset, I trained two Logistic Regression models and compared their performance.
 
-- **Project:** Problem Set 02
-- **Domain:** Machine Learning
-- **Task:** Binary Classification
-- **Algorithm:** Logistic Regression
+The model with class weighting achieved 85% accuracy, 81% recall for the positive class, and a ROC-AUC score of 0.908.
+
+Although its accuracy was slightly lower, it performed better in identifying potential subscribers. Therefore, I selected the balanced Logistic Regression model as the final model for this problem.
+
+## 7. Tools and Technologies
+
+- Python
+- Google Colab
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+
+## 8. Project Files
+
+- `Bank_Marketing_Logistic_Regression.ipynb` — Contains the complete implementation, data analysis, model training, and evaluation.
+- `README.md` — Contains the project overview, approach, methodology, and findings.
